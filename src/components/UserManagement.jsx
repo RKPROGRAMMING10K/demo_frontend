@@ -58,10 +58,17 @@ const UserManagement = () => {
   const fetchUsers = async () => {
     try {
       setLoading(true);
+      console.log("Fetching users from API...");
       const response = await userAPI.getAllUsers();
+      console.log("API Response:", response.data);
       setUsers(response.data.data || []);
     } catch (error) {
-      showSnackbar("Failed to fetch users", "error");
+      console.error("Fetch users error:", error);
+      const errorMessage =
+        error.response?.data?.message ||
+        error.message ||
+        "Failed to fetch users. Please check your internet connection and try again.";
+      showSnackbar(errorMessage, "error");
     } finally {
       setLoading(false);
     }
@@ -119,7 +126,9 @@ const UserManagement = () => {
       setFormData({ name: "", email: "", age: "" });
       fetchUsers();
     } catch (error) {
-      const errorMessage = error.response?.data?.message || "Operation failed";
+      console.error("Submit error:", error);
+      const errorMessage =
+        error.response?.data?.message || "Operation failed. Please try again.";
       showSnackbar(errorMessage, "error");
     } finally {
       setLoading(false);
@@ -151,7 +160,8 @@ const UserManagement = () => {
       showSnackbar("User deleted successfully", "success");
       fetchUsers();
     } catch (error) {
-      showSnackbar("Failed to delete user", "error");
+      console.error("Delete error:", error);
+      showSnackbar("Failed to delete user. Please try again.", "error");
     } finally {
       setLoading(false);
       setDeleteDialog({ open: false, user: null });
@@ -337,7 +347,9 @@ const UserManagement = () => {
                       <TableRow>
                         <TableCell colSpan={4} align="center" sx={{ py: 4 }}>
                           <Typography variant="body1" color="text.secondary">
-                            No users found. Add your first user!
+                            {loading
+                              ? "Loading users..."
+                              : "No users found. Add your first user!"}
                           </Typography>
                         </TableCell>
                       </TableRow>

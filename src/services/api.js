@@ -1,12 +1,18 @@
 import axios from "axios";
 
-const API_URL = "https://demo-backend-rwtu.onrender.com";
+// Use environment variable or fallback to production URL
+const API_URL =
+  import.meta.env.VITE_API_URL || "https://demo-backend-rwtu.onrender.com";
+
+console.log("API URL:", API_URL); // For debugging
 
 const api = axios.create({
   baseURL: API_URL,
   headers: {
     "Content-Type": "application/json",
   },
+  timeout: 10000, // 10 second timeout
+  withCredentials: false, // Set to false for CORS issues
 });
 
 // Request interceptor for debugging
